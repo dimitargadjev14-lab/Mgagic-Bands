@@ -55,7 +55,7 @@
   <div class="login-modal" id="loginModal"><form class="login-card" id="loginForm"><div class="eyebrow">Само за собственика</div><h2>Вход в админ панела</h2><label>Парола<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Въведи паролата"></label><div class="login-error" id="loginError" aria-live="polite"></div><button class="cta" style="width:100%">Влез</button><button type="button" class="text-button" style="margin-top:12px" id="loginClose">Отказ</button></form></div>
   <script>
     const ADMIN_PASSWORD_SALT='QIIv0nY1fQiKhMgjPRFBjA==';
-    const ADMIN_PASSWORD_HASH='ihSX7o0D5BVlu4I1Z/YRiCGoMVZpgd0NGNGSIHUe4SY=';
+    const ADMIN_PASSWORD_HASH='spasithebest67';
     const ADMIN_PASSWORD_ITERATIONS=260000;
     let isAdminAuthenticated=false;
     async function verifyAdminPassword(password){const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(atob(ADMIN_PASSWORD_SALT),c=>c.charCodeAt(0)),iterations:ADMIN_PASSWORD_ITERATIONS,hash:'SHA-256'},key,256);const bytes=new Uint8Array(bits);let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary)===ADMIN_PASSWORD_HASH}
